@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Projects | Thrisha R Shetty</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    color: white;
+    background: #0a0f1e;
+    overflow-x: hidden;
+}
+
+/* 🌊 SAME BACKGROUND AS INDEX */
+.bg {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    overflow: hidden;
+}
+
+.bg::before {
+    content: "";
+    position: absolute;
+    width: 300%;
+    height: 300%;
+    background: repeating-linear-gradient(
+        45deg,
+        rgba(59,130,246,0.15) 0px,
+        rgba(59,130,246,0.15) 2px,
+        transparent 2px,
+        transparent 40px
+    );
+    animation: move1 20s linear infinite;
+}
+
+.bg::after {
+    content: "";
+    position: absolute;
+    width: 300%;
+    height: 300%;
+    background: repeating-linear-gradient(
+        -45deg,
+        rgba(168,85,247,0.12) 0px,
+        rgba(168,85,247,0.12) 2px,
+        transparent 2px,
+        transparent 50px
+    );
+    animation: move2 25s linear infinite;
+}
+
+@keyframes move1 {
+    from { transform: translate(0,0); }
+    to { transform: translate(-200px,-200px); }
+}
+
+@keyframes move2 {
+    from { transform: translate(0,0); }
+    to { transform: translate(200px,200px); }
+}
+
+/* HEADER */
+header {
+    text-align: center;
+    padding: 40px;
+}
+
+/* 🧊 PROJECT CONTAINER */
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    padding: 40px;
+}
+
+/* 🌟 GLASS CARDS */
+.card {
+    background: rgba(255,255,255,0.06);
+    padding: 25px;
+    width: 320px;
+    border-radius: 18px;
+    border: 1px solid rgba(255,255,255,0.1);
+    backdrop-filter: blur(15px);
+    cursor: pointer;
+    transition: 0.4s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    background: rgba(255,255,255,0.1);
+}
+
+/* BUTTON */
+button {
+    margin-top: 10px;
+    padding: 8px 14px;
+    border: none;
+    background: #38bdf8;
+    color: black;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #0ea5e9;
+    transform: scale(1.05);
+}
+
+/* 🪟 MODERN POPUP */
+.popup {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(6px);
+}
+
+.popup-content {
+    background: rgba(255,255,255,0.08);
+    color: white;
+    width: 420px;
+    margin: 10% auto;
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid rgba(255,255,255,0.1);
+    backdrop-filter: blur(20px);
+    animation: pop 0.3s ease;
+}
+
+@keyframes pop {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* CLOSE BUTTON */
+.popup-content button {
+    margin-top: 15px;
+}
+
+/* BACK HOME */
+.footer-nav {
+    text-align: center;
+    padding: 30px;
+}
+
+.footer-nav a {
+    text-decoration: none;
+    background: #38bdf8;
+    color: black;
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.footer-nav a:hover {
+    background: #0ea5e9;
+    transform: scale(1.05);
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🌊 BACKGROUND -->
+<div class="bg"></div>
+
+<header>
+    <h1>My Projects</h1>
+</header>
+
+<div class="container">
+
+    <div class="card" onclick="showPopup(
+        'Job Recommendation System Using LinkedIn',
+        'Developed a Job Recommendation System using LinkedIn data. It analyzes skills, education, and interests using Machine Learning (KNN) to suggest relevant job roles.'
+    )">
+        <h3>Job Recommendation System Using LinkedIn</h3>
+        <button>View Details</button>
+    </div>
+
+    <div class="card" onclick="showPopup(
+        'Clinic Healthcare System',
+        'SQL-based Clinic Management System to manage patients, doctors, and appointments. Helps improve hospital workflow and data organization.'
+    )">
+        <h3>Clinic Healthcare System</h3>
+        <button>View Details</button>
+    </div>
+
+</div>
+
+<!-- POPUP -->
+<div class="popup" id="popup">
+    <div class="popup-content">
+        <h2 id="title"></h2>
+        <p id="desc"></p>
+        <button onclick="closePopup()">Close</button>
+    </div>
+</div>
+
+<!-- BACK HOME -->
+<div class="footer-nav">
+    <a href="index.html">⬅ Back to Home</a>
+</div>
+
+<script>
+function showPopup(title, desc){
+    document.getElementById("title").innerText = title;
+    document.getElementById("desc").innerText = desc;
+    document.getElementById("popup").style.display = "block";
+}
+
+function closePopup(){
+    document.getElementById("popup").style.display = "none";
+}
+</script>
+
+</body>
+</html>

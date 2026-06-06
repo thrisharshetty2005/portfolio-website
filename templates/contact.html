@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Contact | Thrisha R Shetty</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #0a0f1e;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* 🌊 SAME BACKGROUND AS ALL PAGES */
+.bg {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    overflow: hidden;
+}
+
+.bg::before {
+    content: "";
+    position: absolute;
+    width: 300%;
+    height: 300%;
+    background: repeating-linear-gradient(
+        45deg,
+        rgba(59,130,246,0.15) 0px,
+        rgba(59,130,246,0.15) 2px,
+        transparent 2px,
+        transparent 40px
+    );
+    animation: move1 20s linear infinite;
+}
+
+.bg::after {
+    content: "";
+    position: absolute;
+    width: 300%;
+    height: 300%;
+    background: repeating-linear-gradient(
+        -45deg,
+        rgba(168,85,247,0.12) 0px,
+        rgba(168,85,247,0.12) 2px,
+        transparent 2px,
+        transparent 50px
+    );
+    animation: move2 25s linear infinite;
+}
+
+@keyframes move1 {
+    from { transform: translate(0,0); }
+    to { transform: translate(-200px,-200px); }
+}
+
+@keyframes move2 {
+    from { transform: translate(0,0); }
+    to { transform: translate(200px,200px); }
+}
+
+/* NAV */
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 20px;
+    background: rgba(0,0,0,0.35);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #38bdf8;
+}
+
+/* CONTACT CONTAINER */
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 85vh;
+}
+
+/* GLASS CARD */
+.card {
+    width: 420px;
+    padding: 30px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 18px;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    animation: fadeIn 1s ease-in-out;
+}
+
+/* ANIMATION */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #38bdf8;
+}
+
+/* INPUTS */
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 10px;
+    outline: none;
+    background: rgba(255,255,255,0.08);
+    color: white;
+    transition: 0.3s;
+}
+
+input:focus, textarea:focus {
+    background: rgba(255,255,255,0.15);
+    transform: scale(1.02);
+}
+
+/* BUTTON */
+button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: #38bdf8;
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #0ea5e9;
+    transform: scale(1.05);
+}
+
+/* SUCCESS MESSAGE */
+#msg {
+    display: none;
+    margin-top: 15px;
+    text-align: center;
+    color: #22c55e;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+/* BACK LINK */
+.footer-nav {
+    text-align: center;
+    margin-top: 25px;
+}
+
+.footer-nav a {
+    text-decoration: none;
+    color: white;
+    background: rgba(255,255,255,0.1);
+    padding: 10px 15px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.footer-nav a:hover {
+    background: #38bdf8;
+    color: black;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🌊 BACKGROUND -->
+<div class="bg"></div>
+
+<!-- NAV -->
+<nav>
+    <a href="index.html">Home</a>
+    <a href="projects.html">Projects</a>
+    <a href="contact.html">Contact</a>
+</nav>
+
+<!-- CONTACT -->
+<div class="container">
+    <div class="card">
+        <h2>Contact Me</h2>
+
+        <input type="text" id="name" placeholder="Your Name">
+        <input type="email" id="email" placeholder="Your Email">
+        <input type="tel" id="phone" placeholder="Your Contact Number">
+        <textarea id="message" rows="4" placeholder="Your Message"></textarea>
+
+        <button onclick="sendMessage()">Send Message</button>
+
+        <!-- ✅ UPDATED MESSAGE -->
+        <p id="msg">✅ Message sent successfully! I will contact you soon.</p>
+
+        <div class="footer-nav">
+            <a href="index.html">⬅ Back to Home</a>
+        </div>
+    </div>
+</div>
+
+<script>
+function sendMessage() {
+    document.getElementById("msg").style.display = "block";
+
+    document.getElementById("name").value = "";
+    document.getElementById("email").value = "";
+    document.getElementById("phone").value = "";
+    document.getElementById("message").value = "";
+}
+</script>
+
+</body>
+</html>

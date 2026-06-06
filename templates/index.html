@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Thrisha R Shetty | Portfolio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    color: white;
+    background: #0a0f1e;
+    overflow-x: hidden;
+}
+
+/* 🌊 BACKGROUND */
+.bg {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    overflow: hidden;
+}
+
+/* Layer 1 */
+.bg::before {
+    content: "";
+    position: absolute;
+    width: 300%;
+    height: 300%;
+    background: repeating-linear-gradient(
+        45deg,
+        rgba(59,130,246,0.15) 0px,
+        rgba(59,130,246,0.15) 2px,
+        transparent 2px,
+        transparent 40px
+    );
+    animation: move1 20s linear infinite;
+}
+
+/* Layer 2 */
+.bg::after {
+    content: "";
+    position: absolute;
+    width: 300%;
+    height: 300%;
+    background: repeating-linear-gradient(
+        -45deg,
+        rgba(168,85,247,0.12) 0px,
+        rgba(168,85,247,0.12) 2px,
+        transparent 2px,
+        transparent 50px
+    );
+    animation: move2 25s linear infinite;
+}
+
+/* Animations */
+@keyframes move1 {
+    from { transform: translate(0,0); }
+    to { transform: translate(-200px,-200px); }
+}
+
+@keyframes move2 {
+    from { transform: translate(0,0); }
+    to { transform: translate(200px,200px); }
+}
+
+/* 🧭 NAV */
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    padding: 20px;
+    position: sticky;
+    top: 0;
+    background: rgba(0,0,0,0.35);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    z-index: 10;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #38bdf8;
+}
+
+/* 🧑 HERO */
+.hero {
+    text-align: center;
+    padding: 120px 20px 60px;
+}
+
+/* ✨ ANIMATED TITLE */
+.hero h1 {
+    font-size: 58px;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: slideUp 1.2s ease forwards;
+}
+
+.hero p {
+    margin-top: 10px;
+    color: #cbd5e1;
+    font-size: 18px;
+
+    opacity: 0;
+    transform: translateY(30px);
+    animation: slideUp 1.2s ease forwards;
+    animation-delay: 0.4s;
+}
+
+/* Slide animation */
+@keyframes slideUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 📦 SECTION */
+.section {
+    max-width: 1000px;
+    margin: auto;
+    padding: 50px 20px;
+}
+
+/* 🧊 CARD */
+.card {
+    background: rgba(255,255,255,0.06);
+    padding: 25px;
+    margin: 20px 0;
+    border-radius: 18px;
+    border: 1px solid rgba(255,255,255,0.1);
+    backdrop-filter: blur(15px);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    background: rgba(255,255,255,0.1);
+}
+
+/* HEADINGS */
+h2 {
+    color: #38bdf8;
+    margin-bottom: 10px;
+}
+
+/* SKILLS */
+.skills span {
+    display: inline-block;
+    padding: 8px 14px;
+    margin: 5px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.08);
+    transition: 0.3s;
+}
+
+.skills span:hover {
+    background: #38bdf8;
+    color: black;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 13px;
+    color: #94a3b8;
+    border-top: 1px solid rgba(255,255,255,0.08);
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🌊 BACKGROUND -->
+<div class="bg"></div>
+
+<!-- NAV -->
+<nav>
+    <a href="index.html">Home</a>
+    <a href="projects.html">Projects</a>
+    <a href="contact.html">Contact</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+    <h1>Hi, I'm Thrisha R Shetty</h1>
+    <p>"Aspiring to Learn, Create, and Innovate."</p>
+</div>
+
+<!-- CONTENT -->
+<div class="section">
+
+    <div class="card">
+        <h2>About Me</h2>
+        <p>
+            I am an Information Science student passionate about software development, web technologies, and problem-solving. I enjoy learning new skills and building innovative solutions through technology.
+        </p>
+    </div>
+
+    <div class="card">
+        <h2>Education</h2>
+        <p>
+            <b>NMAM Institute of Technology</b><br>
+            B.Tech in Information Science & Engineering
+        </p>
+    </div>
+
+    <div class="card">
+        <h2>Skills</h2>
+        <div class="skills">
+            <span>Python</span>
+            <span>C</span>
+            <span>MySQL</span>
+            <span>Machine Learning</span>
+            <span>Jupyter</span>
+            <span>VS Code</span>
+        </div>
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+    © 2026 Thrisha R Shetty | All Rights Reserved
+</footer>
+
+</body>
+</html>
